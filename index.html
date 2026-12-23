@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор стоимости услуги</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main id="content">
+        <h1>Калькулятор стоимости услуги</h1>
+
+        <form id="calc-form" action="#" method="get">
+
+            <p>
+                <label for="quantity">Количество листов:</label>
+                <input type="text" id="quantity" name="quantity" value="1">
+            </p>
+
+            <fieldset id="service-types">
+                <legend>Тип услуги</legend>
+                <p>
+                    <label>
+                        <input type="radio" name="service" value="1" data-price="5" checked>
+                        Чёрно-белая печать — 5 ₽ за лист
+                    </label>
+                </p>
+                <p>
+                    <label>
+                        <input type="radio" name="service" value="2" data-price="15">
+                        Цветная печать — 15 ₽ за лист
+                    </label>
+                </p>
+                <p>
+                    <label>
+                        <input type="radio" name="service" value="3" data-price="30">
+                        Ламинирование — 30 ₽ за лист
+                    </label>
+                </p>
+            </fieldset>
+
+            <p id="option-block" hidden>
+                <label for="option">Бумага:</label>
+                <select id="option" name="option">
+                    <option value="1" data-price="0">Офисная — +0 ₽</option>
+                    <option value="2" data-price="5">Плотная — +5 ₽</option>
+                    <option value="3" data-price="10">Глянцевая — +10 ₽</option>
+                </select>
+            </p>
+
+            <p id="property-block" hidden>
+                <label>
+                    <input type="checkbox" id="property" name="property" data-price="20">
+                    Двустороннее ламинирование — +20 ₽ за лист
+                </label>
+            </p>
+
+        </form>
+
+        <p id="error" role="alert"></p>
+        <p id="result" aria-live="polite"></p>
+    </main>
+
+</body>
+</html>
